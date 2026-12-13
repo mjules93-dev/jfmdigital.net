@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Load your department's setup | LEO Pay Tracker</title>
+<meta name="description" content="A squadmate shared their department's rotation, pay schedule and OT rules for LEO Pay Tracker.">
+<style>
+:root{--navy:#020712;--deep:#060e1a;--card:#0a1628;--border:#0d2040;--gold:#C8972A;--gold-light:#E8B84B;--text:#d4dce8;--body:#8baec8;--muted:#6b8cae;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--navy);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;}
+.rope{height:4px;background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 8px,#6a4e14 8px,#6a4e14 16px);}
+main{max-width:480px;margin:0 auto;padding:32px 20px 48px;}
+.eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:10px;}
+h1{font-size:28px;font-weight:800;line-height:1.2;margin-bottom:10px;}
+p.lead{color:var(--body);font-size:16px;margin-bottom:24px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px;}
+.card h2{font-size:17px;margin-bottom:6px;}
+.card p{color:var(--body);font-size:15px;margin-bottom:14px;}
+ol{color:var(--body);font-size:15px;padding-left:20px;margin-bottom:16px;}
+ol li{margin-bottom:8px;}
+ol b{color:var(--text);}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font-weight:700;font-size:16px;border-radius:12px;padding:14px;border:0;cursor:pointer;margin-top:8px;}
+.btn-gold{background:var(--gold);color:#0a0a0a;}
+.btn-line{background:transparent;color:var(--gold-light);border:1px solid var(--gold);}
+.note{color:var(--muted);font-size:13px;margin-top:20px;}
+.ok{color:#4ade80;font-size:14px;margin-top:8px;min-height:20px;}
+.hidden{display:none;}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="rope"></div>
+<main>
+  <div class="eyebrow">LEO PAY TRACKER · DEPARTMENT SETUP</div>
+
+  <div id="good" class="hidden">
+    <h1>Your squad's setup is ready</h1>
+    <p class="lead">A squadmate shared your department's rotation, pay schedule and OT rules. Load them and you only add your own salary.</p>
+
+    <div class="card">
+      <h2>Already have LEO Pay Tracker?</h2>
+      <p>Open it and check the rules before anything is saved.</p>
+      <a id="open" class="btn btn-gold" href="#">Open in LEO Pay Tracker</a>
+    </div>
+
+    <div class="card">
+      <h2>New to LEO Pay Tracker?</h2>
+      <ol>
+        <li><b>Tap Get the app.</b> It copies your squad's setup code first. If it says it couldn't copy, tap Get the app again.</li>
+        <li><b>Install it</b> (free on the App Store) and open it.</li>
+        <li>On the first screen, tap <b>"Have a squadmate's Agency Setup code?"</b>. If your iPhone asks, tap <b>Allow Paste</b> and the code fills in for you.</li>
+      </ol>
+      <a id="get" class="btn btn-gold" href="https://apps.apple.com/us/app/leo-pay-tracker/id6761060364">Get the app</a>
+      <button id="copy" class="btn btn-line" type="button">Copy setup code only</button>
+      <div id="copied" class="ok" aria-live="polite"></div>
+      <p class="note">Or come back to this page after installing and tap Open in LEO Pay Tracker.</p>
+    </div>
+
+    <p class="note">Only the department's rules are in this link. No one's name, salary, badge number, shifts or leave balances. The code stays in your browser; it isn't sent to this website.</p>
+  </div>
+
+  <div id="bad" class="hidden">
+    <h1>This setup link is incomplete</h1>
+    <p class="lead">Part of the link may have been cut off. Ask your squadmate to share it again from LEO Pay Tracker › Settings › Share / Import Agency Setup, or scan their QR code.</p>
+    <a class="btn btn-gold" href="https://apps.apple.com/us/app/leo-pay-tracker/id6761060364">See LEO Pay Tracker on the App Store</a>
+  </div>
+
+  <p class="note">LEO Pay Tracker by JFM Digital · <a href="/privacy.html" style="color:var(--muted)">Privacy</a></p>
+</main>
+<script>
+(function () {
+  var m = /(?:^|[#&])d=(LPT1\.[A-Za-z0-9_-]+\.[0-9a-fA-F]{8})(?:&|$)/.exec(location.hash || "");
+  var code = m ? m[1] : "";
+  document.getElementById(code ? "good" : "bad").classList.remove("hidden");
+  if (!code) return;
+  document.getElementById("open").href = "leopaytracker://agency-preset?d=" + code;
+  var copiedEl = document.getElementById("copied");
+  var getLink = document.getElementById("get");
+  function say(ok) {
+    copiedEl.textContent = ok
+      ? "Setup code copied."
+      : "Couldn't copy here. Install the app, then come back to this page and tap Open in LEO Pay Tracker.";
+  }
+  // Old-style copy runs right inside the tap, which iOS allows everywhere,
+  // including in-app browsers where the newer clipboard call is refused.
+  function copyNow() {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = code;
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "0";
+      ta.style.opacity = "0"; ta.style.fontSize = "16px";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, code.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copy(done) {
+    if (copyNow()) { say(true); if (done) done(true); return; }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(
+          function () { say(true); if (done) done(true); },
+          function () { say(false); if (done) done(false); }
+        );
+        return;
+      }
+    } catch (e) {}
+    say(false); if (done) done(false);
+  }
+  document.getElementById("copy").addEventListener("click", function () { copy(); });
+  // Get the app: copy first. If the copy worked in the tap, let the link open
+  // normally (keeps the hand-off to the App Store app). If it didn't, stay on
+  // the page so the message shows; a second tap goes straight to the store.
+  var triedOnce = false;
+  getLink.addEventListener("click", function (ev) {
+    if (triedOnce) return;
+    if (copyNow()) { say(true); return; }
+    ev.preventDefault();
+    triedOnce = true;
+    copy(function (ok) { if (ok) location.href = getLink.href; });
+  });
+})();
+</script>
+</body>
+</html>
