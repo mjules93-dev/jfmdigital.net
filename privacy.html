@@ -105,7 +105,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:40px 60
     <div class="pill-row">
       <div class="pill">NO JFM SERVERS</div>
       <div class="pill">NO ACCOUNTS</div>
-      <div class="pill">NO ANALYTICS</div>
+      <div class="pill">NO TRACKING</div>
       <div class="pill">NO ADS</div>
       <div class="pill">NO PAY DATA SHARING</div>
     </div>
@@ -138,7 +138,7 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:40px 60
   <div class="section">
     <h2>PAY-STUB SCANNING</h2>
     <p>LEO Pay Tracker and MedPay Tracker include an optional feature that lets you scan a pay stub with your camera — or pick a photo of one from your library — so the app can read the figures on it and compare them to what you logged.</p>
-    <p>Like everything else in these apps, this happens entirely on your device. When you scan a stub, the image is read using your iPhone's built-in, on-device text recognition. <strong>The image is never uploaded, never transmitted, and never sent to us or anyone else.</strong> We do not store the image — once the text has been read from it, the image is discarded. Only the figures you review and confirm are saved, and they are stored with the rest of your data (on your iPhone, and in your private iCloud if you turn on iCloud Sync).</p>
+    <p>Like everything else in these apps, this happens entirely on your device. When you scan a stub, the image is read on your iPhone by Google ML Kit's on-device text recognition (see Third-Party Services). <strong>The image is never uploaded, never transmitted, and never sent to us or anyone else.</strong> We do not store the image — once the text has been read from it, the image is discarded. Only the figures you review and confirm are saved, and they are stored with the rest of your data (on your iPhone, and in your private iCloud if you turn on iCloud Sync).</p>
     <p>The app asks for camera or photo access only at the moment you choose to scan a stub. You can decline and continue using every other part of the app, and you can change these permissions any time in your iPhone Settings. We never access your camera or photo library for anything other than the scan you start, and we never browse, index, or read any other photos.</p>
     <div class="notice">
       <p><strong>The core promise holds.</strong> Because the entire process runs on your device and the image is not kept, we never receive, see, or store your pay-stub images.</p>
@@ -157,9 +157,10 @@ footer{background:var(--deep);border-top:1px solid var(--border);padding:40px 60
     <h2>THIRD-PARTY SERVICES</h2>
     <p>Our apps use the following third-party services:</p>
     <p><strong>RevenueCat</strong> — subscription and purchase management (LEO Pay Tracker Pro only). Receives purchase receipts and subscription status. Does not receive pay data.</p>
+    <p><strong>Google ML Kit</strong> — on-device text recognition for pay-stub scanning (LEO Pay Tracker). The stub image and the text read from it stay on your iPhone. ML Kit&rsquo;s own software sends Google anonymous usage and diagnostic information about how the text reader runs (such as a random device identifier, performance and error data). It is not linked to you, is not used for tracking, and never includes your pay data or stub contents. Governed by Google&rsquo;s privacy policy.</p>
     <p><strong>Apple StoreKit</strong> — payment processing for in-app purchases. Governed by Apple's Privacy Policy.</p>
     <p><strong>Apple iCloud (CloudKit and iCloud Drive)</strong> — optional iCloud Sync (LEO Pay Tracker) and backups you choose to save. Your data is stored in your own iCloud account and is governed by Apple's iCloud Terms of Service and Privacy Policy.</p>
-    <p>No analytics, advertising, crash reporting, or behavioral tracking SDKs are used. We do not track app usage, session length, feature usage, or any other behavioral data.</p>
+    <p>Apart from what Google ML Kit sends about its own text reader, described above, no analytics, advertising, crash reporting, or behavioral tracking SDKs are used. We do not track app usage, session length, feature usage, or any other behavioral data, and we never receive any of it.</p>
   </div>
 
   <div class="section">
